@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serene Srilanka Tours | Luxury Private Tours &amp; Holidays in Sri Lanka</title>
+    <meta
+      name="description"
+      content="Discover Sri Lanka with Serene Srilanka Tours, based in Moragalla. Tailored Sri Lanka holiday packages, private tours, wildlife safaris, cultural round tours, and coastal escapes."
+    />
+    <meta
+      name="keywords"
+      content="Sri Lanka Tours, Sri Lanka Travel Agency, Sri Lanka Holiday Packages, Sri Lanka Private Tours, Sri Lanka Round Tours, Moragalla Sri Lanka Tours, Bentota Tours, Sri Lanka Wildlife Safari"
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Serene Srilanka Tours | Luxury Private Tours in Sri Lanka" />
+    <meta
+      property="og:description"
+      content="Explore breathtaking destinations, unforgettable adventures, and authentic Sri Lankan experiences with Serene Srilanka Tours, Moragalla."
+    />
+    <meta property="og:image" content="/images/moragalla-hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="background:#080808;color:#ffffff;margin:0;">
+    <div id="root"></div>
+
+    <!-- Shown only when index.html is opened directly via file:// or without Vite/Node server -->
+    <div
+      id="direct-open-fallback"
+      style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top,#1c1604 0%,#080808 65%);font-family:Poppins,Montserrat,Arial,sans-serif;text-align:center;"
+    >
+      <div
+        style="max-width:560px;width:100%;background:#171717;border:1px solid rgba(255,196,0,0.45);border-radius:24px;padding:36px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.65);"
+      >
+        <img
+          id="fallback-logo"
+          src="./public/logo-white.png"
+          alt="Serene Srilanka Tours"
+          onerror="this.onerror=null;this.src='./logo-white.png';"
+          style="height:54px;width:auto;margin:0 auto 14px;display:block;"
+        />
+        <p style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#FFC400;font-weight:700;margin:0 0 18px;">
+          TOURS &bull; MORAGALLA, SRI LANKA
+        </p>
+        <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:0 0 12px;color:#ffffff;">
+          Launch Serene Srilanka Tours
+        </h1>
+        <p id="fallback-status" style="color:#cccccc;font-size:14px;line-height:1.7;margin:0 0 22px;">
+          Checking for a running local Serene server...
+        </p>
+        <div style="background:#0e0e0e;border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:16px;text-align:left;font-size:13px;color:#e5e5e5;line-height:1.75;margin-bottom:22px;">
+          <div><strong style="color:#FFC400;">Option 1 (1-Click on Windows):</strong> Double-click <code style="color:#FFE066;">Start-Serene-Tours.bat</code> in the project folder.</div>
+          <div style="margin-top:6px;"><strong style="color:#FFC400;">Option 2 (Terminal):</strong> Run <code style="color:#FFE066;">npm start</code> (or <code style="color:#FFE066;">npm run dev</code>) and visit <code style="color:#FFE066;">http://localhost:5000</code>.</div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a
+            href="http://localhost:5000/"
+            style="display:inline-block;padding:12px 24px;border-radius:999px;background:#FFC400;color:#080808;font-weight:700;font-size:14px;text-decoration:none;"
+          >
+            Open http://localhost:5000
+          </a>
+          <a
+            href="http://localhost:5173/"
+            style="display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid #FFC400;color:#FFC400;font-weight:600;font-size:14px;text-decoration:none;"
+          >
+            Open Dev (5173)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var box = document.getElementById('direct-open-fallback');
+        var statusEl = document.getElementById('fallback-status');
+
+        function probePort(url, onOk, onFail) {
+          var img = new Image();
+          var done = false;
+          var timer = setTimeout(function () {
+            if (!done) {
+              done = true;
+              onFail();
+            }
+          }, 1200);
+          img.onload = function () {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              onOk();
+            }
+          };
+          img.onerror = function () {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              onFail();
+            }
+          };
+          img.src = url + 'favicon.png?t=' + Date.now();
+        }
+
+        function showLaunchGuide() {
+          if (box) box.style.display = 'flex';
+          probePort(
+            'http://localhost:5000/',
+            function () {
+              window.location.replace('http://localhost:5000/');
+            },
+            function () {
+              probePort(
+                'http://localhost:5173/',
+                function () {
+                  window.location.replace('http://localhost:5173/');
+                },
+                function () {
+                  if (statusEl) {
+                    statusEl.textContent =
+                      'This full-stack React + Express + SQLite application must be opened through the local server rather than directly as a static file.';
+                  }
+                }
+              );
+            }
+          );
+        }
+
+        if (window.location.protocol === 'file:') {
+          showLaunchGuide();
+        } else {
+          // If served by a static server that cannot run Vite JSX (like Live Server on raw root), show guide after 2.5s
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount === 0) {
+              showLaunchGuide();
+            }
+          }, 2500);
+        }
+      })();
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
